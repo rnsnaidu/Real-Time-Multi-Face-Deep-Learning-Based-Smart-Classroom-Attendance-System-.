@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --panel: rgba(255, 255, 255, 0.7);
+    --border: rgba(226, 232, 240, 0.5);
+    --primary: #2563eb;
+    --text-main: #0f172a;
+    --accent: #3b82f6;
+    --card-glow: rgba(59, 130, 246, 0.1);
+  }
+  
+  .dark {
+    --background: #020617;
+    --panel: rgba(15, 23, 42, 0.65);
+    --border: rgba(51, 65, 85, 0.4);
+    --primary: #3b82f6;
+    --text-main: #f1f5f9;
+    --accent: #60a5fa;
+    --card-glow: rgba(59, 130, 246, 0.15);
+  }
+  
+  body {
+    @apply bg-[var(--background)] text-[var(--text-main)] font-sans transition-all duration-500 min-h-screen relative;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+  }
+
+  /* Glassmorphism Classes */
+  .glass-card {
+    @apply backdrop-blur-xl bg-[var(--panel)] border border-[var(--border)] shadow-xl;
+  }
+
+  .glass-button {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 hover:bg-white/20 transition-all;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+
+  .emerald-accent { @apply text-emerald-500 shadow-emerald-500/20; }
+  .crimson-accent { @apply text-red-500 shadow-red-500/20; }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[var(--border)] rounded-full hover:bg-primary/50 transition-colors;
+  }
+}
+
+@layer utilities {
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from { box-shadow: 0 0 10px var(--card-glow); }
+    to { box-shadow: 0 0 25px var(--card-glow); }
+  }
+}
+

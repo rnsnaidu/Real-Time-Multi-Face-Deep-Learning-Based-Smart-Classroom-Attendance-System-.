@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+python-multipart
+websockets
+# Mock AI modules (Replace with real ones: ultralytics, face_recognition, etc.)
+numpy
+opencv-python-headless
+pandas
+fpdf2
+openpyxl
+passlib[bcrypt]
