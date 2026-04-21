@@ -4,7 +4,10 @@ from typing import Optional
 class StudentCreate(BaseModel):
     name: str
     roll_number: str
-    department: str
+    department: Optional[str] = None
+    year: Optional[int] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
 
 class StudentResponse(StudentCreate):
     id: int
